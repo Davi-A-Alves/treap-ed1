@@ -2,7 +2,7 @@
 
 Projeto final de ED1, UFPB, prof. Daniel Faustino.
 
-- Nome: Davi Araujo
+- Nome: Davi Araujo Alves
 - Matrícula: 20250017890
 - Algoritmo escolhido: 13 - Treap
 - Vídeo: PREENCHER
