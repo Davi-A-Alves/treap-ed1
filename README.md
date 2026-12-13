@@ -40,7 +40,7 @@ Chaves repetidas são recusadas. Depois de cada inserção, remoção ou busca, 
 
 ## Como ler a saída
 
-A árvore é impressa deitada. A raiz fica na coluna da esquerda. O filho direito aparece acima do pai e o filho esquerdo abaixo, cada um mais afastado para a direita. Cada nó é escrito como `(chave, prioridade)`. A linha final mostra o número de nós, a altura e a verificação das regras da BST e do heap. Linhas de rotação indicam qual nó sobe e qual desce.
+Cada comando lido aparece com `>` na frente. Quando um nó sobe por rotação, sai uma linha `rot dir` ou `rot esq`. O `ok` confirma que as regras da BST e da heap continuam valendo. A árvore aparece deitada no `p` e no final: a raiz fica na esquerda, o filho direito em cima e o esquerdo embaixo, no formato `(chave,prioridade)`.
 
 ## Exemplo
 
@@ -63,95 +63,46 @@ q
 Comando `./treap 42 < exemplos/entrada1.txt`, saída esperada:
 
 ```
-Treap (semente 42)
-Comandos: i chave [prioridade] | r chave | b chave | p | q
-> insere 5 com prioridade 80
-(5, 80)
-  nos: 1 | altura: 1 | regras BST e heap: ok
-
-> insere 3 com prioridade 90
-  rotacao a direita: 3 sobe, 5 desce
-          (5, 80)
-(3, 90)
-  nos: 2 | altura: 2 | regras BST e heap: ok
-
-> insere 8 com prioridade 40
-                    (8, 40)
-          (5, 80)
-(3, 90)
-  nos: 3 | altura: 3 | regras BST e heap: ok
-
-> insere 4 com prioridade 70
-                    (8, 40)
-          (5, 80)
-                    (4, 70)
-(3, 90)
-  nos: 4 | altura: 3 | regras BST e heap: ok
-
-> insere 9 com prioridade 95
-  rotacao a esquerda: 9 sobe, 8 desce
-  rotacao a esquerda: 9 sobe, 5 desce
-  rotacao a esquerda: 9 sobe, 3 desce
-(9, 95)
-                              (8, 40)
-                    (5, 80)
-                              (4, 70)
-          (3, 90)
-  nos: 5 | altura: 4 | regras BST e heap: ok
-
-> insere 1 com prioridade 60
-(9, 95)
-                              (8, 40)
-                    (5, 80)
-                              (4, 70)
-          (3, 90)
-                    (1, 60)
-  nos: 6 | altura: 4 | regras BST e heap: ok
-
-> insere 6 com prioridade 85
-  rotacao a direita: 6 sobe, 8 desce
-  rotacao a esquerda: 6 sobe, 5 desce
-(9, 95)
-                              (8, 40)
-                    (6, 85)
-                              (5, 80)
-                                        (4, 70)
-          (3, 90)
-                    (1, 60)
-  nos: 7 | altura: 5 | regras BST e heap: ok
-
-> busca 4
-  encontrada, prioridade 70
-(9, 95)
-                              (8, 40)
-                    (6, 85)
-                              (5, 80)
-                                        (4, 70)
-          (3, 90)
-                    (1, 60)
-  nos: 7 | altura: 5 | regras BST e heap: ok
-
-> remove 3
-  rotacao a esquerda: 6 sobe, 3 desce
-  rotacao a esquerda: 5 sobe, 3 desce
-  rotacao a esquerda: 4 sobe, 3 desce
-(9, 95)
-                    (8, 40)
-          (6, 85)
-                    (5, 80)
-                              (4, 70)
-                                        (1, 60)
-  nos: 6 | altura: 5 | regras BST e heap: ok
-
-> busca 3
-  nao encontrada
-(9, 95)
-                    (8, 40)
-          (6, 85)
-                    (5, 80)
-                              (4, 70)
-                                        (1, 60)
-  nos: 6 | altura: 5 | regras BST e heap: ok
+treap (semente 42)
+> i 5 80
+  ok
+> i 3 90
+  rot dir: 3 sobe
+  ok
+> i 8 40
+  ok
+> i 4 70
+  ok
+> i 9 95
+  rot esq: 9 sobe
+  rot esq: 9 sobe
+  rot esq: 9 sobe
+  ok
+> i 1 60
+  ok
+> i 6 85
+  rot dir: 6 sobe
+  rot esq: 6 sobe
+  ok
+> b 4
+  achou 4 (prio 70)
+  ok
+> r 3
+  rot esq: 6 sobe
+  rot esq: 5 sobe
+  rot esq: 4 sobe
+  ok
+> b 3
+  nao achou 3
+  ok
+> q
+(9,95)
+        (8,40)
+    (6,85)
+        (5,80)
+            (4,70)
+                (1,60)
+6 nos, altura 5
 ```
 
 ## Complexidade
