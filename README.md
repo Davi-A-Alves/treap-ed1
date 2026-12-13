@@ -7,7 +7,7 @@ Projeto final de ED1, UFPB, prof. Daniel Faustino.
 - Algoritmo escolhido: 13 - Treap
 - Vídeo: PREENCHER
 
-Uma treap é uma árvore binária de busca pela chave e, ao mesmo tempo, um heap de máximo pela prioridade. A implementação em C é um TAD: o tipo `Treap` é opaco em `treap.h` e a estrutura só aparece em `treap.c`.
+Uma treap é uma árvore binária de busca pela chave e, ao msm tempo, um heap de máx. pela prioridade. A implementação em C é um TAD: o tipo `Treap` é opaco em `treap.h` e a estrutura só aparece em `treap.c`.
 
 ## Como compilar
 
@@ -26,7 +26,7 @@ A semente é opcional. Sem ela, o programa usa a hora atual. Com semente fixa, o
 
 ## Formato da entrada
 
-Um comando por linha, digitado no teclado ou lido de um arquivo redirecionado com `<`.
+Um comando por linha, digitado no teclado ou lido de um arq. redirecionado com `<`.
 
 | Comando | Efeito |
 |---|---|
