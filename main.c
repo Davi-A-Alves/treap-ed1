@@ -3,18 +3,11 @@
 #include <time.h>
 #include "treap.h"
 
-// Comandos (um por linha, pelo teclado ou por arquivo):
-//   i chave [prioridade]   insere; sem prioridade, ela é sorteada
-//   r chave                remove
-//   b chave                busca
-//   p                      imprime a árvore
-//   q                      sai
 static void ajuda(void) {
     printf("Comandos: i chave [prioridade] | r chave | b chave | p | q\n");
 }
 
 int main(int argc, char* argv[]) {
-    // Semente opcional: a mesma semente gera os mesmos sorteios.
     unsigned semente = (argc > 1) ? (unsigned) atoi(argv[1]) : (unsigned) time(NULL);
     srand(semente);
 
@@ -33,7 +26,7 @@ int main(int argc, char* argv[]) {
         int chave, prioridade;
         int lidos = sscanf(linha, " %c %d %d", &cmd, &chave, &prioridade);
         if (lidos < 1)
-            continue;   // linha vazia
+            continue;
 
         if (cmd == 'q') {
             break;

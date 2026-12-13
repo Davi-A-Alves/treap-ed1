@@ -3,13 +3,11 @@
 #include <limits.h>
 #include "treap.h"
 
-// Prioridades sorteadas entre 0 e 999. Poucos valores geram empates,
-// e empates demais desbalanceiam a árvore.
 #define PRIORIDADE_MAX 1000
 
 typedef struct no {
-    int chave;            // ordem da BST
-    int prioridade;       // ordem da heap: pai > filhos
+    int chave;
+    int prioridade;
     struct no *esq;
     struct no *dir;
 } No;
@@ -54,18 +52,14 @@ static No* cria_No(int chave, int prioridade) {
     return no;
 }
 
-// Rotação à direita: o filho esquerdo f sobe e o pai p desce para a direita.
-// Antes: p(f(A, B), C)    Depois: f(A, p(B, C))
-// A subárvore B, entre f e p, passa de filho direito de f a filho esquerdo de p.
 static No* rotacao_direita(No* p) {
     No* f = p->esq;
     printf("  rotacao a direita: %d sobe, %d desce\n", f->chave, p->chave);
-    p->esq = f->dir;   // subárvore B troca de pai
-    f->dir = p;
-    return f;          // nova raiz da subárvore
+    p->esq = f->dir;  // B troca de pai
+    f->dir = p;  // pai desce
+    return f;
 }
 
-// Rotação à esquerda: o filho direito sobe e o pai desce para a esquerda.
 static No* rotacao_esquerda(No* p) {
     No* f = p->dir;
     printf("  rotacao a esquerda: %d sobe, %d desce\n", f->chave, p->chave);
@@ -74,11 +68,8 @@ static No* rotacao_esquerda(No* p) {
     return f;
 }
 
-// Insere como numa BST; na volta da recursão, sobe o nó novo
-// com rotações enquanto a prioridade dele for maior que a do pai.
-// *ok: 1 inseriu, 0 chave repetida, -1 falta de memória.
 static No* insere_No(No* raiz, int chave, int prioridade, int* ok) {
-    if (raiz == NULL) {
+    if (raiz == NULL) {  // caso base cria o no
         No* novo = cria_No(chave, prioridade);
         *ok = (novo != NULL) ? 1 : -1;
         return novo;
@@ -90,9 +81,9 @@ static No* insere_No(No* raiz, int chave, int prioridade, int* ok) {
     } else if (chave > raiz->chave) {
         raiz->dir = insere_No(raiz->dir, chave, prioridade, ok);
         if (raiz->dir != NULL && raiz->dir->prioridade > raiz->prioridade)
-            raiz = rotacao_esquerda(raiz);
+            raiz = rotacao_esquerda(raiz);  // filho com prioridade maior sobe
     } else {
-        *ok = 0;   // chave repetida: a treap não guarda duplicatas
+        *ok = 0;
     }
     return raiz;
 }
@@ -111,21 +102,19 @@ int insere_Treap(Treap* tr, int chave) {
     return insere_prioridade_Treap(tr, chave, rand() % PRIORIDADE_MAX);
 }
 
-// Acha o nó e o desce com rotações até ele ter no máximo um filho;
-// sobe sempre o filho de maior prioridade, para a heap continuar válida.
 static No* remove_No(No* raiz, int chave, int* ok) {
     if (raiz == NULL)
-        return NULL;   // chave não encontrada
+        return NULL;
     if (chave < raiz->chave) {
         raiz->esq = remove_No(raiz->esq, chave, ok);
     } else if (chave > raiz->chave) {
         raiz->dir = remove_No(raiz->dir, chave, ok);
-    } else if (raiz->esq == NULL || raiz->dir == NULL) {
+    } else if (raiz->esq == NULL || raiz->dir == NULL) {  // zero ou um filho libera e devolve o filho
         No* filho = (raiz->esq != NULL) ? raiz->esq : raiz->dir;
         free(raiz);
         *ok = 1;
-        return filho;  // o único filho (ou NULL) ocupa o lugar
-    } else if (raiz->esq->prioridade > raiz->dir->prioridade) {
+        return filho;
+    } else if (raiz->esq->prioridade > raiz->dir->prioridade) {  // dois filhos sobe o de maior prioridade
         raiz = rotacao_direita(raiz);
         raiz->dir = remove_No(raiz->dir, chave, ok);
     } else {
@@ -145,7 +134,6 @@ int remove_Treap(Treap* tr, int chave) {
     return ok;
 }
 
-// Busca de BST: a prioridade não participa.
 int busca_Treap(Treap* tr, int chave, int* prioridade) {
     if (tr == NULL)
         return 0;
@@ -177,8 +165,6 @@ int altura_Treap(Treap* tr) {
     return (tr == NULL) ? 0 : altura_No(tr->raiz);
 }
 
-// Confere as duas regras: chave dentro do intervalo (min, max)
-// herdado dos ancestrais e prioridade menor ou igual à do pai.
 static int verifica_No(No* no, long long min, long long max, int prio_pai) {
     if (no == NULL)
         return 1;
@@ -196,8 +182,6 @@ int verifica_Treap(Treap* tr) {
     return verifica_No(tr->raiz, (long long) INT_MIN - 1, (long long) INT_MAX + 1, INT_MAX);
 }
 
-// Árvore deitada: a raiz fica na coluna da esquerda,
-// o filho direito aparece acima e o esquerdo abaixo.
 static void imprime_No(No* no, int nivel) {
     if (no == NULL)
         return;
