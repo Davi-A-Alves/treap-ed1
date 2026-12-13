@@ -54,7 +54,7 @@ static No* cria_No(int chave, int prioridade) {
 
 static No* rotacao_direita(No* p) {
     No* f = p->esq;
-    printf("  rotacao a direita: %d sobe, %d desce\n", f->chave, p->chave);
+    printf("  rot dir: %d sobe\n", f->chave);
     p->esq = f->dir;  // B troca de pai
     f->dir = p;  // pai desce
     return f;
@@ -62,7 +62,7 @@ static No* rotacao_direita(No* p) {
 
 static No* rotacao_esquerda(No* p) {
     No* f = p->dir;
-    printf("  rotacao a esquerda: %d sobe, %d desce\n", f->chave, p->chave);
+    printf("  rot esq: %d sobe\n", f->chave);
     p->dir = f->esq;
     f->esq = p;
     return f;
@@ -187,17 +187,16 @@ static void imprime_No(No* no, int nivel) {
         return;
     imprime_No(no->dir, nivel + 1);
     for (int i = 0; i < nivel; i++)
-        printf("          ");
-    printf("(%d, %d)\n", no->chave, no->prioridade);
+        printf("    ");
+    printf("(%d,%d)\n", no->chave, no->prioridade);
     imprime_No(no->esq, nivel + 1);
 }
 
 void imprime_Treap(Treap* tr) {
     if (tr == NULL || tr->raiz == NULL) {
-        printf("  (arvore vazia)\n");
+        printf("(vazia)\n");
         return;
     }
     imprime_No(tr->raiz, 0);
-    printf("  nos: %d | altura: %d | regras BST e heap: %s\n",
-           tr->qtd, altura_Treap(tr), verifica_Treap(tr) ? "ok" : "QUEBRADAS");
+    printf("%d nos, altura %d\n", tr->qtd, altura_Treap(tr));
 }

@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 #include "treap.h"
 
@@ -17,8 +18,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    printf("Treap (semente %u)\n", semente);
-    ajuda();
+    printf("treap (semente %u)\n", semente);
 
     char linha[128];
     while (fgets(linha, sizeof(linha), stdin) != NULL) {
@@ -27,38 +27,34 @@ int main(int argc, char* argv[]) {
         int lidos = sscanf(linha, " %c %d %d", &cmd, &chave, &prioridade);
         if (lidos < 1)
             continue;
+        linha[strcspn(linha, "\r\n")] = '\0';
+        printf("> %s\n", linha);
 
         if (cmd == 'q') {
+            imprime_Treap(tr);
             break;
         } else if (cmd == 'p') {
             imprime_Treap(tr);
+            continue;
         } else if (cmd == 'i' && lidos >= 2) {
-            if (lidos == 3)
-                printf("> insere %d com prioridade %d\n", chave, prioridade);
-            else
-                printf("> insere %d (prioridade sorteada)\n", chave);
             int ok = (lidos == 3) ? insere_prioridade_Treap(tr, chave, prioridade)
                                   : insere_Treap(tr, chave);
             if (!ok)
-                printf("  chave %d ja existe\n", chave);
-            imprime_Treap(tr);
+                printf("  %d ja existe\n", chave);
         } else if (cmd == 'r' && lidos >= 2) {
-            printf("> remove %d\n", chave);
             if (!remove_Treap(tr, chave))
-                printf("  chave %d nao encontrada\n", chave);
-            imprime_Treap(tr);
+                printf("  %d nao esta na arvore\n", chave);
         } else if (cmd == 'b' && lidos >= 2) {
             int prio;
-            printf("> busca %d\n", chave);
             if (busca_Treap(tr, chave, &prio))
-                printf("  encontrada, prioridade %d\n", prio);
+                printf("  achou %d (prio %d)\n", chave, prio);
             else
-                printf("  nao encontrada\n");
-            imprime_Treap(tr);
+                printf("  nao achou %d\n", chave);
         } else {
             ajuda();
+            continue;
         }
-        printf("\n");
+        printf(verifica_Treap(tr) ? "  ok\n" : "  ERRO: regras quebradas\n");
     }
 
     libera_Treap(tr);

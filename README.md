@@ -36,7 +36,7 @@ Um comando por linha, digitado no teclado ou lido de um arquivo redirecionado co
 | `p` | imprime a árvore |
 | `q` | encerra o programa |
 
-Chaves repetidas são recusadas. Após cada inserção, remoção ou busca, o programa imprime a árvore.
+Chaves repetidas são recusadas. Depois de cada inserção, remoção ou busca, o programa confere as regras e mostra ok. A árvore aparece com o comando `p` e no final.
 
 ## Como ler a saída
 
