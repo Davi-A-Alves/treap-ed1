@@ -1,13 +1,13 @@
 # Treap (Estrutura de Dados I)
 
-Projeto final de Estrutura de Dados I, UFPB, professor Daniel Faustino.
+Projeto final de ED1, UFPB, prof. Daniel Faustino.
 
 - Nome: Davi Araujo
 - Matrícula: 20250017890
 - Algoritmo escolhido: 13 - Treap
 - Vídeo: PREENCHER
 
-Uma treap é uma árvore binária de busca pela chave e, ao mesmo tempo, um heap de máximo pela prioridade. A implementação em C é um TAD: o tipo `Treap` é opaco em `treap.h` e a estrutura só aparece em `treap.c`.
+Uma treap é uma árvore binária de busca pela chave e, ao msm tempo, um heap de máx. pela prioridade. A implementação em C é um TAD: o tipo `Treap` é opaco em `treap.h` e a estrutura só aparece em `treap.c`.
 
 ## Como compilar
 
@@ -22,25 +22,25 @@ gcc -Wall -Wextra -std=c99 main.c treap.c -o treap
 ./treap 42 < exemplos/entrada1.txt
 ```
 
-A semente é opcional. Sem ela, o programa usa a hora atual. Com semente fixa, os sorteios de prioridade se repetem sempre iguais. As prioridades sorteadas ficam entre 0 e 999.
+A semente é opcional. Sem ela, o programa usa a hora atual. Com semente fixa, os sorteios de prioridade se repetem sempre iguais (bom pra testar). As prioridades sorteadas ficam entre 0 e 999.
 
 ## Formato da entrada
 
-Um comando por linha, digitado no teclado ou lido de um arquivo redirecionado com `<`.
+Um comando por linha, digitado no teclado ou lido de um arq. redirecionado com `<`.
 
 | Comando | Efeito |
 |---|---|
 | `i chave [prioridade]` | insere a chave; sem prioridade, ela é sorteada |
 | `r chave` | remove a chave |
-| `b chave` | busca a chave e mostra sua prioridade |
+| `b chave` | busca a chave e mostra a prio |
 | `p` | imprime a árvore |
 | `q` | encerra o programa |
 
-Chaves repetidas são recusadas. Depois de cada inserção, remoção ou busca, o programa confere as regras e mostra ok. A árvore aparece com o comando `p` e no final.
+Chaves repetidas são recusadas. Dps de cada inserção, remoção ou busca, o programa confere as regras e mostra ok. A árvore aparece com o comando `p` e no final.
 
 ## Como ler a saída
 
-Cada comando lido aparece com `>` na frente. Quando um nó sobe por rotação, sai uma linha `rot dir` ou `rot esq`. O `ok` confirma que as regras da BST e da heap continuam valendo. A árvore aparece deitada no `p` e no final: a raiz fica na esquerda, o filho direito em cima e o esquerdo embaixo, no formato `(chave,prioridade)`.
+Cada comando lido aparece com `>` na frente. Quando um nó sobe por rotação, sai uma linha `rot dir` ou `rot esq`. O `ok` confirma q as regras da BST e da heap continuam valendo. A árvore aparece deitada no `p` e no final: a raiz fica na esquerda, o filho direito em cima e o esquerdo embaixo, no formato `(chave,prioridade)`.
 
 ## Exemplo
 
@@ -107,9 +107,9 @@ treap (semente 42)
 
 ## Complexidade
 
-- Busca, inserção e remoção: O(log n) esperado e O(n) no pior caso.
+- Busca, inserção e remoção: O(log n) esperado e O(n) no pior caso (bem improvável).
 - Espaço: O(n).
 
 ## Origem do código
 
-Não há código reaproveitado. O código é próprio. A convenção de nomes segue a da disciplina: `cria_X`, `insere_X`, `remove_X`, `libera_X`, com `X` igual a `Treap`.
+Não há código reaproveitado. O código é próprio. Os nomes seguem o padrão da disciplina: `cria_X`, `insere_X`, `remove_X`, `libera_X`, com `X` igual a `Treap`.
