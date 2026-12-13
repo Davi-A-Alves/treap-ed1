@@ -22,7 +22,7 @@ gcc -Wall -Wextra -std=c99 main.c treap.c -o treap
 ./treap 42 < exemplos/entrada1.txt
 ```
 
-A semente é opcional. Sem ela, o programa usa a hora atual. Com semente fixa, os sorteios de prioridade se repetem sempre iguais (bom pra testar). As prioridades sorteadas ficam entre 0 e 999.
+A semente é opcional. Sem ela, o programa usa a hora atual. Com semente fixa, os sorteios de prioridade se repetem sempre iguais (bom p/ testar). As prioridades sorteadas ficam entre 0 e 999.
 
 ## Formato da entrada
 
@@ -107,7 +107,7 @@ treap (semente 42)
 
 ## Complexidade
 
-- Busca, inserção e remoção: O(log n) esperado e O(n) no pior caso (bem improvável).
+- Busca, inserção e remoção: O(log n) esperado e O(n) no pior caso (bem improv.).
 - Espaço: O(n).
 
 ## Origem do código
