@@ -5,7 +5,7 @@ Projeto final de ED1, UFPB, prof. Daniel Faustino.
 - Nome: Davi Araujo Alves
 - Matrícula: 20250017890
 - Algoritmo escolhido: 13 - Treap
-- Vídeo: PREENCHER
+- Vídeo: https://www.youtube.com/watch?v=c_Yh7-w8fJo
 
 Uma treap é uma árvore binária de busca pela chave e, ao msm tempo, um heap de máx. pela prioridade. A implementação em C é um TAD: o tipo `Treap` é opaco em `treap.h` e a estrutura só aparece em `treap.c`.
 
