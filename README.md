@@ -7,7 +7,7 @@ Projeto final de ED1, UFPB, prof. Daniel Faustino.
 - Algoritmo escolhido: 13 - Treap
 - Vídeo: PREENCHER
 
-Uma treap é uma árvore binária de busca pela chave e, ao msm tempo, um heap de máx. pela prioridade. A implementação em C é um TAD: o tipo `Treap` é opaco em `treap.h` e a estrutura só aparece em `treap.c`.
+Uma treap é uma árvore binária de busca pela chave e, ao mesmo tempo, um heap de máximo pela prioridade. A implementação em C é um TAD: o tipo `Treap` é opaco em `treap.h` e a estrutura só aparece em `treap.c`.
 
 ## Como compilar
 
@@ -26,13 +26,13 @@ A semente é opcional. Sem ela, o programa usa a hora atual. Com semente fixa, o
 
 ## Formato da entrada
 
-Um comando por linha, digitado no teclado ou lido de um arq. redirecionado com `<`.
+Um comando por linha, digitado no teclado ou lido de um arquivo redirecionado com `<`.
 
 | Comando | Efeito |
 |---|---|
 | `i chave [prioridade]` | insere a chave; sem prioridade, ela é sorteada |
 | `r chave` | remove a chave |
-| `b chave` | busca a chave e mostra a prio |
+| `b chave` | busca a chave e mostra a prioridade |
 | `p` | imprime a árvore |
 | `q` | encerra o programa |
 
@@ -40,7 +40,7 @@ Chaves repetidas são recusadas. Dps de cada inserção, remoção ou busca, o p
 
 ## Como ler a saída
 
-Cada comando lido aparece com `>` na frente. Quando um nó sobe por rotação, sai uma linha `rot dir` ou `rot esq`. O `ok` confirma q as regras da BST e da heap continuam valendo. A árvore aparece deitada no `p` e no final: a raiz fica na esquerda, o filho direito em cima e o esquerdo embaixo, no formato `(chave,prioridade)`.
+Cada comando lido aparece com `>` na frente. Quando um nó sobe por rotação, sai uma linha `rot dir` ou `rot esq`. O `ok` confirma que as regras da BST e da heap continuam valendo. A árvore aparece deitada no `p` e no final: a raiz fica na esquerda, o filho direito em cima e o esquerdo embaixo, no formato `(chave,prioridade)`.
 
 ## Exemplo
 
