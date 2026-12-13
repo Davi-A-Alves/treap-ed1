@@ -3,7 +3,7 @@
 Projeto final de Estrutura de Dados I, UFPB, professor Daniel Faustino.
 
 - Nome: Davi Araujo
-- Matrícula: PREENCHER
+- Matrícula: 20250017890
 - Algoritmo escolhido: 13 - Treap
 - Vídeo: PREENCHER
 
